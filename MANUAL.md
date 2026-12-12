@@ -11,7 +11,7 @@ Este manual cobre tudo, do zero: transformar o RP2040 em gravador, ligar os fios
 | Item | Observação |
 |---|---|
 | Lava RGB **Ver 1.2** já instalado no console | A versão está escrita na placa ("Lava RGB Ver 1.2"); o FPGA é o Lattice LCMXO2-1200HC. Outras versões não foram testadas. |
-| **RP2040-Zero** | Vira o gravador JTAG. O Raspberry Pi Pico também tem RP2040, mas o firmware dele ainda não foi testado e fica fora deste pacote. |
+| **RP2040-Zero** | Vira o gravador JTAG. O Raspberry Pi Pico também tem RP2040, mas o firmware dele ainda não foi testado e não é publicado. |
 | Cabo USB-C **de dados** | Cabo só de carga não funciona: o PC não vê a placa. |
 | 5 fios finos | Uns 15 cm cada. Fio de wire-wrap ou de cabo de rede (28–30 AWG) é o ideal. Se possível, cores diferentes. |
 | Ferro de solda de ponta fina, estanho e fluxo | Os pads JTAG do Lava são pequenos. |
@@ -26,7 +26,7 @@ Este manual cobre tudo, do zero: transformar o RP2040 em gravador, ligar os fios
 
 ## 2. Transformar o RP2040 em gravador
 
-O gravador usa o firmware **DirtyJTAG**. O arquivo está na pasta `gravador` do pacote:
+O gravador usa o firmware **DirtyJTAG**. Baixe o `dirtyJtag-zero.uf2` na [página da última versão](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest):
 
 | Placa | Arquivo | Botão para entrar no modo de gravação |
 |---|---|---|
@@ -88,7 +88,7 @@ Dica: se pretende atualizar de novo no futuro, solde um conector pequeno no meio
 
 ## 4. Abrir o programa
 
-1. Descompacte o `.zip` numa pasta sua (Documentos, Área de Trabalho). **Não rode de dentro do zip.**
+1. Baixe o `MGR_Lava_Updater.exe` na [página da última versão](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest) e guarde numa pasta sua (Documentos, Área de Trabalho).
 2. Abra o `MGR_Lava_Updater.exe`. Não precisa instalar nada.
 3. Na primeira vez, o Windows pode mostrar **"O Windows protegeu o computador"**: o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
 
@@ -171,7 +171,7 @@ Se a gravação falhar, o kit continua acessível pelo JTAG: grave de novo ou gr
 ## 9. Voltar ao firmware anterior
 
 - **Ao firmware de antes:** clique em **Gravar um arquivo .jed (ex.: backup)** e escolha o seu `flash_….jed` da pasta `backups`. Como em toda gravação, é preciso ter feito um backup nesta sessão.
-- **Ao firmware oficial de 2 paletas:** grave um arquivo da pasta `firmware/oficial_V1.12` do pacote.
+- **Ao firmware oficial de 2 paletas:** baixe um arquivo da pasta [`firmware/oficial_V1.12`](firmware/oficial_V1.12/) do repositório e grave com o mesmo botão.
 
 O `.jed` do backup regrava o firmware inteiro, mas não a pequena memória de configurações (UFM). O firmware a recria sozinho; o conteúdo original dela fica guardado no `.bin`.
 

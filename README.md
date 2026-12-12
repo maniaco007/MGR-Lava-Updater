@@ -11,15 +11,23 @@ Atualize o **Lava RGB Ver 1.2** (kit RGB para Famicom/NES) para o firmware de **
 - 5 fios e ferro de solda (ou garras) para os pads JTAG do Lava.
 - Windows 10 ou 11.
 
-## O que vem no pacote
+## O que baixar
+
+Na [página da última versão](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest):
 
 | Arquivo | Para quê |
 |---|---|
-| `MGR_Lava_Updater.exe` | O programa (não precisa instalar nada). |
-| `gravador/dirtyJtag-zero.uf2` | Firmware do gravador para o **RP2040-Zero**. |
-| `firmware/*.jed` | Firmwares de 4 paletas prontos ([lista](docs/PALETAS.md#firmwares-prontos-pasta-firmware)). |
-| `firmware/oficial_V1.12/` | Firmwares oficiais V1.12 (2 paletas) do fabricante, para voltar ao original se quiser. |
-| `paletas/*.pal` | As 7 paletas, para usar em emuladores ou no programa. |
+| `MGR_Lava_Updater.exe` | O programa (não precisa instalar nada). Firmwares e paletas já vão dentro dele. |
+| `dirtyJtag-zero.uf2` | Firmware do gravador para o **RP2040-Zero**. |
+| `SHA256.txt` | Os hashes, para conferir o download. |
+
+Neste repositório ficam também, para quem quiser os arquivos soltos:
+
+| Pasta | O que tem |
+|---|---|
+| [`firmware/`](firmware/) | Firmwares de 4 paletas prontos ([lista](docs/PALETAS.md#firmwares-prontos-pasta-firmware)). |
+| [`firmware/oficial_V1.12/`](firmware/oficial_V1.12/) | Firmwares oficiais V1.12 (2 paletas) do fabricante, para voltar ao original se quiser. |
+| [`paletas/`](paletas/) | As 7 paletas, para usar em emuladores ou no programa. |
 
 ## Passo 1: transformar o RP2040 em gravador
 
@@ -99,7 +107,7 @@ O backup `.jed` regrava todo o firmware, mas não a pequena memória de configur
 
 - Firmware base 4RGB e firmwares V1.12: fabricante do Lava RGB ([lava-fc.top](https://www.lava-fc.top/en/LavaRGBKit)). O MGR Lava Updater só troca as tabelas de cor.
 - Paleta Digital Prime: FirebrandX.
-- Os textos das licenças estão na pasta `licencas` do pacote.
+- Os textos das licenças estão na pasta [`licencas`](licencas/) do repositório.
 - Gravação: [openFPGALoader](https://github.com/trabucayre/openFPGALoader) (Apache-2.0). Gravador: [pico-dirtyJtag](https://github.com/phdussud/pico-dirtyJtag) com patch WinUSB nosso.
 
 ---

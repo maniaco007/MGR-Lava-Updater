@@ -13,7 +13,7 @@ The program interface can be switched to English (top bar, **Idioma / Language**
 | Item | Note |
 |---|---|
 | Lava RGB **Ver 1.2** already installed in the console | The version is printed on the board ("Lava RGB Ver 1.2"); the FPGA is a Lattice LCMXO2-1200HC. Other versions were not tested. |
-| **RP2040-Zero** | Becomes the JTAG programmer. The Raspberry Pi Pico also has an RP2040, but its firmware has not been tested yet and is left out of this package. |
+| **RP2040-Zero** | Becomes the JTAG programmer. The Raspberry Pi Pico also has an RP2040, but its firmware has not been tested yet and is not published. |
 | USB-C **data** cable | A charge-only cable does not work: the PC does not see the board. |
 | 5 thin wires | About 15 cm each. Wire-wrap or network-cable wire (28–30 AWG) is ideal. Different colors if possible. |
 | Fine-tip soldering iron, solder and flux | The Lava JTAG pads are small. |
@@ -28,7 +28,7 @@ The program interface can be switched to English (top bar, **Idioma / Language**
 
 ## 2. Turn the RP2040 into a programmer
 
-The programmer runs the **DirtyJTAG** firmware. The file is in the package's `gravador` folder:
+The programmer runs the **DirtyJTAG** firmware. Download `dirtyJtag-zero.uf2` from the [latest release page](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest):
 
 | Board | File | Button for programming mode |
 |---|---|---|
@@ -90,7 +90,7 @@ Tip: if you plan to update again in the future, solder a small connector in the 
 
 ## 4. Open the program
 
-1. Unzip the `.zip` into a folder of yours (Documents, Desktop). **Do not run it from inside the zip.**
+1. Download `MGR_Lava_Updater.exe` from the [latest release page](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest) and keep it in a folder of yours (Documents, Desktop).
 2. Open `MGR_Lava_Updater.exe`. Nothing needs to be installed.
 3. The first time, Windows may show **"Windows protected your PC"**: the program has no paid digital signature. Click **More info → Run anyway**.
 
@@ -173,7 +173,7 @@ If writing fails, the kit can still be reached over JTAG: write again or write t
 ## 9. Go back to the previous firmware
 
 - **To the firmware you had:** click **Write a .jed file (e.g. backup)** and pick your `flash_….jed` from the `backups` folder. As with every write, a backup must have been made in this session.
-- **To the official 2-palette firmware:** write a file from the package's `firmware/oficial_V1.12` folder.
+- **To the official 2-palette firmware:** download a file from the repository's [`firmware/oficial_V1.12`](firmware/oficial_V1.12/) folder and write it with the same button.
 
 The backup `.jed` rewrites the whole firmware, but not the small settings memory (UFM). The firmware recreates it by itself; its original content is kept in the `.bin`.
 

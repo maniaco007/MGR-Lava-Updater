@@ -11,15 +11,23 @@ Update the **Lava RGB Ver 1.2** (RGB kit for Famicom/NES) to the **4-palette** f
 - 5 wires and a soldering iron (or clips) for the Lava's JTAG pads.
 - Windows 10 or 11.
 
-## What is in the package
+## What to download
+
+From the [latest release page](https://github.com/maniaco007/MGR-Lava-Updater/releases/latest):
 
 | File | Purpose |
 |---|---|
-| `MGR_Lava_Updater.exe` | The program (nothing to install). |
-| `gravador/dirtyJtag-zero.uf2` | Programmer firmware for the **RP2040-Zero**. |
-| `firmware/*.jed` | Ready-made 4-palette firmware ([list](docs/PALETAS.en.md#ready-made-firmware-firmware-folder)). |
-| `firmware/oficial_V1.12/` | The manufacturer's official V1.12 firmware (2 palettes), to go back to stock if you want. |
-| `paletas/*.pal` | The 7 palettes, for emulators or the program. |
+| `MGR_Lava_Updater.exe` | The program (nothing to install). Firmware and palettes are built in. |
+| `dirtyJtag-zero.uf2` | Programmer firmware for the **RP2040-Zero**. |
+| `SHA256.txt` | Hashes, to check the download. |
+
+This repository also holds the loose files, if you want them:
+
+| Folder | Contents |
+|---|---|
+| [`firmware/`](firmware/) | Ready-made 4-palette firmware ([list](docs/PALETAS.en.md#ready-made-firmware-firmware-folder)). |
+| [`firmware/oficial_V1.12/`](firmware/oficial_V1.12/) | The manufacturer's official V1.12 firmware (2 palettes), to go back to stock if you want. |
+| [`paletas/`](paletas/) | The 7 palettes, for emulators or the program. |
 
 ## Step 1: turn the RP2040 into a programmer
 
@@ -99,7 +107,7 @@ The backup `.jed` rewrites the whole firmware but not the small settings memory 
 
 - 4RGB base firmware and V1.12 firmware: the Lava RGB manufacturer ([lava-fc.top](https://www.lava-fc.top/en/LavaRGBKit)). MGR Lava Updater only swaps the color tables.
 - Digital Prime palette: FirebrandX.
-- The license texts are in the package's `licencas` folder.
+- The license texts are in the repository's [`licencas`](licencas/) folder.
 - Programming: [openFPGALoader](https://github.com/trabucayre/openFPGALoader) (Apache-2.0). Programmer: [pico-dirtyJtag](https://github.com/phdussud/pico-dirtyJtag) with our WinUSB patch.
 
 ---
